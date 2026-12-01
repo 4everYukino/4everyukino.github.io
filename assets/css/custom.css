@@ -25,6 +25,10 @@ h1, h2, h3, h4, h5, h6,
   color: rgba(var(--color-neutral-200), 1);
 }
 
+section.space-y-10 > h2 {
+  font-size: 2rem;
+  line-height: 1.25;
+}
 section.space-y-10 > h2:not(:first-child) {
   padding-top: 2rem;
   border-top: 1px solid rgba(var(--color-neutral-200), 1);

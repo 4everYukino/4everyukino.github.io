@@ -1,14 +1,24 @@
 {{ define "main" }}
   <div class="tag-directory">
     <header class="mt-5">
-      <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">标签</h1>
+      <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
     </header>
 
     {{ $groups := slice }}
-    {{ range .Data.Terms.Alphabetical }}
+    {{ $seen := dict }}
+    {{ range .Pages.ByTitle }}
+      {{ $title := .LinkTitle }}
+      {{ $slug := strings.TrimPrefix $.RelPermalink .RelPermalink | strings.TrimSuffix "/" }}
+      {{ if not (findRE `^[a-z0-9]+(?:-[a-z0-9]+)*$` $slug) }}
+        {{ errorf "标签 %q 缺少合法的英文 slug（当前 URL 为 %q），请在 data/tags.toml 中配置" $title .RelPermalink }}
+      {{ end }}
+      {{ with index $seen $slug }}
+        {{ errorf "标签 %q 与 %q 使用了重复的 slug %q" $title . $slug }}
+      {{ end }}
+      {{ $seen = merge $seen (dict $slug $title) }}
       {{ $posts := (where .Pages "Section" "posts").ByDate.Reverse }}
       {{ if $posts }}
-        {{ $groups = $groups | append (dict "term" .Page "posts" $posts "latest" (index $posts 0).Date) }}
+        {{ $groups = $groups | append (dict "term" . "posts" $posts "latest" (index $posts 0).Date) }}
       {{ end }}
     {{ end }}
 

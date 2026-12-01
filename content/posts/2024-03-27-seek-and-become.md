@@ -1,5 +1,5 @@
 ---
-title: 随想
+title: 求仁得仁
 author: Bruce
 tags: ["随想"]
 ---
