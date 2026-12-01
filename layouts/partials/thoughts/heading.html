@@ -1,0 +1,4 @@
+{{- /* 念头标题：「2026.11.29 — 标题」，无标题时只显示日期 */ -}}
+{{- $date := .Date.Format "2006.01.02" -}}
+{{- $title := .Title | emojify -}}
+{{- return cond (ne $title "") (printf "%s — %s" $date $title) $date -}}

@@ -143,3 +143,146 @@ section.space-y-10 > h2:not(:first-child) {
     transition: none;
   }
 }
+
+/* 首页「最近的念头」 */
+.recent-thought {
+  --thought-rule: rgba(var(--color-neutral-200), 1);
+  --thought-surface: rgba(var(--color-neutral-100), 0.55);
+  --thought-muted: rgba(var(--color-neutral-500), 1);
+  --thought-body: rgba(var(--color-neutral-700), 1);
+  --thought-accent: rgba(var(--color-primary-600), 1);
+  --thought-btn-border: rgba(var(--color-primary-500), 0.45);
+  --thought-btn-hover: rgba(var(--color-primary-500), 0.08);
+  /* 正文前 4.5rem 保持清晰，之后到 10.25rem 逐渐淡出 */
+  --thought-clear: 4.5rem;
+  --thought-max: 10.25rem;
+  --thought-fade: calc(var(--thought-max) - var(--thought-clear));
+}
+.dark .recent-thought {
+  --thought-rule: rgba(var(--color-neutral-700), 0.8);
+  --thought-surface: rgba(var(--color-neutral-700), 0.25);
+  --thought-muted: rgba(var(--color-neutral-400), 1);
+  --thought-body: rgba(var(--color-neutral-200), 1);
+  --thought-accent: rgba(var(--color-primary-400), 1);
+  --thought-btn-border: rgba(var(--color-primary-400), 0.45);
+  --thought-btn-hover: rgba(var(--color-primary-400), 0.12);
+}
+.recent-thought-card {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--thought-rule);
+  border-radius: 0.5rem;
+  background-color: var(--thought-surface);
+}
+.recent-thought-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.recent-thought-body {
+  position: relative;
+  max-height: var(--thought-max);
+  margin-top: 0.75rem;
+  overflow: hidden;
+}
+.recent-thought-content {
+  color: var(--thought-body);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+.recent-thought-content > :first-child {
+  margin-top: 0;
+}
+.recent-thought-content > :last-child {
+  margin-bottom: 0;
+}
+.recent-thought-content :is(p, ul, ol, blockquote) {
+  margin: 0.6rem 0;
+}
+.recent-thought-content :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.recent-thought-content ul {
+  list-style: disc;
+}
+.recent-thought-content ol {
+  list-style: decimal;
+}
+.recent-thought-content blockquote {
+  padding-left: 0.875rem;
+  border-left: 2px solid var(--thought-rule);
+  color: var(--thought-muted);
+}
+.recent-thought-content a {
+  color: var(--thought-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+/* 清晰层：多段缓动曲线淡出，避免线性渐变起点出现折痕 */
+.recent-thought-sharp {
+  --thought-mask: linear-gradient(
+    to bottom,
+    #000 var(--thought-clear),
+    rgba(0, 0, 0, 0.95) calc(var(--thought-clear) + var(--thought-fade) * 0.16),
+    rgba(0, 0, 0, 0.78) calc(var(--thought-clear) + var(--thought-fade) * 0.32),
+    rgba(0, 0, 0, 0.48) calc(var(--thought-clear) + var(--thought-fade) * 0.48),
+    rgba(0, 0, 0, 0.18) calc(var(--thought-clear) + var(--thought-fade) * 0.64),
+    transparent calc(var(--thought-clear) + var(--thought-fade) * 0.78)
+  );
+  -webkit-mask-image: var(--thought-mask);
+  mask-image: var(--thought-mask);
+}
+/* 模糊层：叠在清晰层之上，只在淡出区段浮现，形成渐进失焦 */
+.recent-thought-soft {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  filter: blur(1.5px);
+  --thought-mask: linear-gradient(
+    to bottom,
+    transparent calc(var(--thought-clear) + var(--thought-fade) * 0.15),
+    rgba(0, 0, 0, 0.22) calc(var(--thought-clear) + var(--thought-fade) * 0.35),
+    rgba(0, 0, 0, 0.42) calc(var(--thought-clear) + var(--thought-fade) * 0.55),
+    rgba(0, 0, 0, 0.28) calc(var(--thought-clear) + var(--thought-fade) * 0.74),
+    rgba(0, 0, 0, 0.08) calc(var(--thought-clear) + var(--thought-fade) * 0.89),
+    transparent var(--thought-max)
+  );
+  -webkit-mask-image: var(--thought-mask);
+  mask-image: var(--thought-mask);
+}
+.recent-thought-footer {
+  margin-top: 0.5rem;
+  text-align: center;
+}
+.recent-thought-more {
+  display: inline-block;
+  padding: 0.375rem 1rem;
+  border: 1px solid var(--thought-btn-border);
+  border-radius: 0.375rem;
+  color: var(--thought-accent);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.recent-thought-more:hover {
+  border-color: var(--thought-accent);
+  background-color: var(--thought-btn-hover);
+}
+.recent-thought-more:focus-visible {
+  outline: 2px solid var(--thought-accent);
+  outline-offset: 3px;
+}
+@media (max-width: 639px) {
+  .recent-thought-card {
+    padding: 1rem 1.125rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recent-thought-more {
+    transition: none;
+  }
+}

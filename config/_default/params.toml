@@ -4,6 +4,7 @@ defaultAppearance = "dark"
 autoSwitchAppearance = false # 不跟随系统亮暗，始终默认暗色
 enableSearch = false
 enableCodeCopy = true
+mainSections = ["posts"] # 首页「最近的文章」只取 posts；不设置时 Hugo 会自动选页面最多的分区
 
 [homepage]
   # 布局沿用主题默认的 profile
