@@ -11,8 +11,12 @@ enableEmoji = true
 summaryLength = 0
 
 # 文章链接形如：/2024/01/27/shantou-quanzhou-trip/
+# 标签链接取 data/tags.toml 中定义的英文 slug，形如：/tags/tech/
 [permalinks]
-  posts = "/:year/:month/:day/:slug/"
+  [permalinks.page]
+    posts = "/:year/:month/:day/:slug/"
+  [permalinks.term]
+    tags = "/tags/:slug/"
 
 # 日期与 slug 取自文件名：2024-01-27-shantou-quanzhou-trip.md
 [frontmatter]

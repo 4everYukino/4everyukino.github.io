@@ -1,0 +1,13 @@
+{{- /* 从 data/tags.toml 为每个中文标签注册 term 元数据，保留中文展示同时赋予英文 slug */ -}}
+{{- range $name, $slug := hugo.Data.tags -}}
+  {{- if not (findRE `^[a-z0-9]+(?:-[a-z0-9]+)*$` $slug) -}}
+    {{- errorf "data/tags.toml 中标签 %q 的 slug %q 不合法，仅允许小写字母、数字和连字符" $name $slug -}}
+  {{- else -}}
+    {{- $.AddPage (dict
+      "kind" "term"
+      "path" $name
+      "title" $name
+      "slug" $slug
+    ) -}}
+  {{- end -}}
+{{- end -}}

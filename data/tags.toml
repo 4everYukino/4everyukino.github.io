@@ -1,0 +1,10 @@
+# 中文标签到英文 URL slug 的映射，由 content/tags/_content.gotmpl 读取。
+# 新增中文标签时需在此登记，否则构建时会因 URL 含非 ASCII 字符而报错。
+
+"随想" = "essays"
+"计划" = "plans"
+"读书记录" = "reading"
+"总结" = "review"
+"股票市场" = "stock-market"
+"技术" = "tech"
+"旅行" = "travel"
