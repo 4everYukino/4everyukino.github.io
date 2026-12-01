@@ -1,0 +1,19 @@
+{{- /* 首页「最近的念头」：最新一条念头，正文按高度截断后渐隐、失焦 */ -}}
+{{- with site.GetPage "/thoughts" -}}
+  {{- range first 1 (sort .RegularPages "File.ContentBaseName" "desc") -}}
+    <section class="recent-thought" aria-labelledby="recent-thought-heading">
+      <h2 id="recent-thought-heading" class="mt-8 mb-5 text-2xl font-extrabold">最近的念头</h2>
+      <article class="recent-thought-card">
+        <h3 class="recent-thought-title">{{ partial "thoughts/heading.html" . }}</h3>
+        <div class="recent-thought-body">
+          <div class="recent-thought-content recent-thought-sharp">{{ .Content }}</div>
+          {{- /* 同一份正文的模糊副本，仅作视觉效果：inert 使其不可聚焦、不进入无障碍树，并去掉 id 避免重复 */}}
+          <div class="recent-thought-content recent-thought-soft" aria-hidden="true" inert>{{ .Content | replaceRE `\sid="[^"]*"` "" | safeHTML }}</div>
+        </div>
+        <div class="recent-thought-footer">
+          <a class="recent-thought-more" href="{{ .Parent.RelPermalink }}#{{ .File.ContentBaseName }}">继续阅读</a>
+        </div>
+      </article>
+    </section>
+  {{- end -}}
+{{- end -}}
