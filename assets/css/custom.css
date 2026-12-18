@@ -8,8 +8,7 @@
     "HarmonyOS Sans SC CJK", serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
 }
 
-h1, h2, h3, h4, h5, h6,
-#search-results .font-bold {
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
 }
 

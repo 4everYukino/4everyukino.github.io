@@ -1,6 +1,5 @@
 ---
 title: to_upper_copy VS transform
-author: Bruce
 tags: ["技术"]
 ---
 

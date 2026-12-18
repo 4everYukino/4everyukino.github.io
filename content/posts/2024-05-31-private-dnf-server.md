@@ -1,6 +1,5 @@
 ---
 title: 私人 DNF Server 的基本概念、搭建过程、问题记录
-author: Bruce
 tags: ["技术"]
 ---
 
