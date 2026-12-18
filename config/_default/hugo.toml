@@ -9,22 +9,19 @@ hasCJKLanguage = true
 enableRobotsTXT = true
 enableEmoji = true
 summaryLength = 0
+buildFuture = true # 允许提前发布未来日期的文章
 
-# 文章链接形如：/2024/01/27/shantou-quanzhou-trip/
-# 标签链接取 data/tags.toml 中定义的英文 slug，形如：/tags/tech/
+# 文章链接形如：/2024/03/27/seek-and-become/
+# 标签链接取 data/tags.toml 中定义的英文 slug，比如 /tags/tech/。
 [permalinks]
   [permalinks.page]
     posts = "/:year/:month/:day/:slug/"
   [permalinks.term]
     tags = "/tags/:slug/"
 
-# 日期与 slug 取自文件名：2024-01-27-shantou-quanzhou-trip.md
+# 日期与 slug 取自文件名
 [frontmatter]
   date = [":filename", ":default"]
-
-# 首页的 JSON 输出供站内搜索使用
-[outputs]
-  home = ["HTML", "RSS", "JSON"]
 
 [pagination]
   pagerSize = 100
@@ -34,9 +31,6 @@ summaryLength = 0
 
 [taxonomies]
   tag = "tags"
-  category = "categories"
-  author = "authors"
-  series = "series"
 
 [sitemap]
   changefreq = "daily"

@@ -1,6 +1,5 @@
 ---
 title: 火箭计划
-author: Bruce
 tags: ["计划"]
 ---
 

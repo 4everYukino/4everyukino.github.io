@@ -1,6 +1,5 @@
 ---
 title: 汕头泉州之旅
-author: Bruce
 tags: ["旅行"]
 ---
 

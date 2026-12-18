@@ -1,6 +1,5 @@
 ---
 title: 求仁得仁
-author: Bruce
 tags: ["随想"]
 ---
 

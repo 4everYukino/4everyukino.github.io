@@ -1,6 +1,5 @@
 ---
 title: 雪山计划
-author: Bruce
 tags: ["计划"]
 ---
 

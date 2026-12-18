@@ -1,6 +1,5 @@
 ---
 title: Linux 下的调试信息
-author: Bruce
 tags: ["技术"]
 ---
 
