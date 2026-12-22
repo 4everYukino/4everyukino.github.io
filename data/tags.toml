@@ -2,6 +2,7 @@
 # 新增中文标签时需在此登记，否则构建时会因 URL 含非 ASCII 字符而报错。
 
 "随想" = "essays"
+"探索经历" = "explorations"
 "计划" = "plans"
 "读书记录" = "reading"
 "总结" = "review"
